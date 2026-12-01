@@ -31,7 +31,7 @@ jobs:
           pwd
 
           echo "Switching to the working directory:"
-          cd ${{ inputs.working-directory || 'functions' }}
+          cd ${{ inputs.working-directory || '.' }}
 
           echo "Listing all files in printed working directory:"
           ls -al
@@ -41,7 +41,7 @@ jobs:
 
       - name: Run `npm audit`
         run: |
-          cd ${{ inputs.working-directory || 'functions'}}
+          cd ${{ inputs.working-directory || '.'}}
           npm audit --json > audit-report.json || true
           audit_output=$(npm audit) || true
 
@@ -97,4 +97,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: audit-report
-          path: ${{ inputs.working-directory || 'functions' }}/audit-report.json
+          path: ${{ inputs.working-directory || '.' }}/audit-report.json
