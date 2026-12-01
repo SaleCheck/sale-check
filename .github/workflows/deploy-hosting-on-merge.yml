@@ -11,7 +11,7 @@ jobs:
   npm-audit:
     uses: ./.github/workflows/npm-audit-on-pr.yml
     with:
-      working-directory: "functions"
+      working-directory: "src"
 
   format-and-linting:
     needs: [npm-audit] # Ensure npm-audit job is completed before this one
